@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Login — SecureLab</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:#0f0f13;font-family:'DM Sans',sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center}
+    .card{background:#16161e;border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:36px;width:340px}
+    .logo{font-family:'Syne',sans-serif;font-weight:700;font-size:16px;color:#fff;margin-bottom:28px;text-align:center}
+    .logo span{color:#6c63ff}
+    h2{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;color:#fff;margin-bottom:6px}
+    .sub{font-size:13px;color:#888899;margin-bottom:24px}
+    .field{margin-bottom:16px}
+    .field label{font-size:12px;color:#888899;display:block;margin-bottom:6px}
+    .field input{width:100%;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:10px 14px;font-size:14px;color:#e8e8f0;font-family:'DM Sans',sans-serif;transition:border-color .15s}
+    .field input:focus{outline:none;border-color:#6c63ff;background:rgba(108,99,255,0.05)}
+    .btn{width:100%;background:#6c63ff;color:#fff;border:none;border-radius:8px;padding:12px;font-size:14px;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;margin-top:4px;transition:background .15s}
+    .btn:hover{background:#7b74ff}
+    .error{background:rgba(255,101,132,0.1);border:1px solid rgba(255,101,132,0.25);border-radius:8px;padding:10px 14px;font-size:13px;color:#ff9eb5;margin-bottom:16px}
+    .success{background:rgba(67,233,123,0.1);border:1px solid rgba(67,233,123,0.2);border-radius:8px;padding:10px 14px;font-size:13px;color:#7af5a8;margin-bottom:16px}
+    .hint{margin-top:18px;text-align:center;font-size:12px;color:#555566}
+    code{color:#a09bff;background:rgba(108,99,255,0.12);padding:2px 6px;border-radius:4px}
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">Secure<span>Lab</span></div>
+  <h2>Sign in</h2>
+  <p class="sub">Enter your credentials to continue</p>
+
+  <div class="error" th:if="${param.error}">Invalid username or password.</div>
+  <div class="success" th:if="${param.logout}">You have been logged out.</div>
+
+  <form th:action="@{/login}" method="post">
+    <div class="field">
+      <label>Username</label>
+      <input type="text" name="username" placeholder="admin" autofocus/>
+    </div>
+    <div class="field">
+      <label>Password</label>
+      <input type="password" name="password" placeholder="••••••••"/>
+    </div>
+    <button class="btn" type="submit">Sign in →</button>
+  </form>
+
+  <div class="hint">
+    <code>admin</code> / admin123 &nbsp;·&nbsp; <code>manager</code> / manager123
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Admin — SecureLab</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:#0f0f13;font-family:'DM Sans',sans-serif;color:#e8e8f0;min-height:100vh}
+    nav{background:rgba(15,15,20,0.95);border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:56px}
+    .logo{font-family:'Syne',sans-serif;font-weight:700;font-size:17px;color:#fff}
+    .logo span{color:#6c63ff}
+    .nav-links{display:flex;gap:4px}
+    .nav-pill{font-size:13px;color:#888899;padding:5px 14px;border-radius:6px;text-decoration:none;transition:all .15s}
+    .nav-pill:hover{color:#e8e8f0;background:rgba(255,255,255,0.06)}
+    .nav-pill.active{color:#e8e8f0;background:rgba(255,255,255,0.1)}
+    .nav-right{display:flex;align-items:center;gap:10px}
+    .avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#ff6584,#ff9eb5);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;text-transform:uppercase}
+    .logout-btn{font-size:12px;color:#888899;border:1px solid rgba(255,255,255,0.08);border-radius:6px;padding:4px 12px;cursor:pointer;transition:all .15s;background:transparent;font-family:'DM Sans',sans-serif}
+    .logout-btn:hover{border-color:rgba(255,255,255,0.2);color:#e8e8f0}
+    .hero{padding:52px 32px 40px;position:relative;overflow:hidden}
+    .hero::before{content:'';position:absolute;top:-40px;right:-60px;width:300px;height:300px;background:radial-gradient(circle,rgba(255,101,132,0.1) 0%,transparent 70%);pointer-events:none}
+    .tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#ff9eb5;background:rgba(255,101,132,0.12);border:1px solid rgba(255,101,132,0.25);border-radius:20px;padding:4px 12px;margin-bottom:18px}
+    .tag::before{content:'';width:6px;height:6px;border-radius:50%;background:#ff9eb5}
+    h1{font-family:'Syne',sans-serif;font-size:34px;font-weight:700;color:#fff;margin-bottom:10px}
+    .hero p{font-size:14px;color:#888899;margin-bottom:0}
+    .section{padding:0 32px 32px}
+    .section-title{font-family:'Syne',sans-serif;font-size:12px;font-weight:600;color:#555566;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:16px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:28px}
+    .metric{background:#16161e;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:18px}
+    .metric-val{font-family:'Syne',sans-serif;font-size:28px;font-weight:700;color:#fff}
+    .metric-label{font-size:12px;color:#888899;margin-top:4px}
+    .config-card{background:#16161e;border:1px solid rgba(255,255,255,0.08);border-radius:12px;overflow:hidden}
+    .config-row{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid rgba(255,255,255,0.04)}
+    .config-row:last-child{border-bottom:none}
+    .config-key{font-size:13px;color:#e8e8f0}
+    .config-val{font-size:12px;color:#888899;font-family:monospace}
+    .on{color:#7af5a8}
+    .back-link{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#888899;text-decoration:none;margin-bottom:28px;transition:color .15s}
+    .back-link:hover{color:#e8e8f0}
+  </style>
+</head>
+<body>
+<nav>
+  <div class="logo">Secure<span>Lab</span></div>
+  <div class="nav-links">
+    <a class="nav-pill" href="/public">Public</a>
+    <a class="nav-pill" href="/manager">Manager</a>
+    <a class="nav-pill active" href="/admin">Admin</a>
+  </div>
+  <div class="nav-right">
+    <div class="avatar" sec:authentication="name">A</div>
+    <form th:action="@{/logout}" method="post" style="display:inline">
+      <button class="logout-btn" type="submit">Logout</button>
+    </form>
+  </div>
+</nav>
+
+<div class="hero">
+  <a class="back-link" href="/public">← Back to public</a>
+  <div class="tag">ROLE_ADMIN only</div>
+  <h1>🔐 Admin Panel</h1>
+  <p>Full system access. Logged in as: <strong sec:authentication="name"></strong></p>
+</div>
+
+<div class="section">
+  <div class="section-title">System metrics</div>
+  <div class="grid">
+    <div class="metric"><div class="metric-val">2</div><div class="metric-label">Total users</div></div>
+    <div class="metric"><div class="metric-val">2</div><div class="metric-label">Roles defined</div></div>
+    <div class="metric"><div class="metric-val">3</div><div class="metric-label">Protected routes</div></div>
+  </div>
+  <div class="section-title">Security config</div>
+  <div class="config-card">
+    <div class="config-row"><span class="config-key">CSRF Protection</span><span class="config-val on">enabled</span></div>
+    <div class="config-row"><span class="config-key">User storage</span><span class="config-val">InMemory</span></div>
+    <div class="config-row"><span class="config-key">Password encoding</span><span class="config-val">{noop} plaintext</span></div>
+    <div class="config-row"><span class="config-key">Login page</span><span class="config-val">/login</span></div>
+    <div class="config-row"><span class="config-key">Logout redirect</span><span class="config-val">/public</span></div>
+  </div>
+</div>
+</body>
+</html>

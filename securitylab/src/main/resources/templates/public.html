@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Public — SecureLab</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:#0f0f13;font-family:'DM Sans',sans-serif;color:#e8e8f0;min-height:100vh}
+    nav{background:rgba(15,15,20,0.95);border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:56px}
+    .logo{font-family:'Syne',sans-serif;font-weight:700;font-size:17px;color:#fff}
+    .logo span{color:#6c63ff}
+    .nav-links{display:flex;gap:4px}
+    .nav-pill{font-size:13px;color:#888899;padding:5px 14px;border-radius:6px;text-decoration:none;transition:all .15s}
+    .nav-pill:hover{color:#e8e8f0;background:rgba(255,255,255,0.06)}
+    .nav-pill.active{color:#e8e8f0;background:rgba(255,255,255,0.1)}
+    .nav-right{display:flex;align-items:center;gap:10px}
+    .avatar{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#6c63ff,#ff6584);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;text-transform:uppercase}
+    .logout-btn{font-size:12px;color:#888899;border:1px solid rgba(255,255,255,0.08);border-radius:6px;padding:4px 12px;cursor:pointer;transition:all .15s;background:transparent;font-family:'DM Sans',sans-serif}
+    .logout-btn:hover{border-color:rgba(255,255,255,0.2);color:#e8e8f0}
+    .hero{padding:60px 32px 48px;position:relative;overflow:hidden}
+    .hero::before{content:'';position:absolute;top:-60px;right:-80px;width:350px;height:350px;background:radial-gradient(circle,rgba(108,99,255,0.13) 0%,transparent 70%);pointer-events:none}
+    .tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#6c63ff;background:rgba(108,99,255,0.12);border:1px solid rgba(108,99,255,0.25);border-radius:20px;padding:4px 12px;margin-bottom:18px}
+    .tag::before{content:'';width:6px;height:6px;border-radius:50%;background:#6c63ff}
+    h1{font-family:'Syne',sans-serif;font-size:38px;font-weight:700;line-height:1.15;color:#fff;margin-bottom:14px}
+    h1 em{font-style:normal;color:#6c63ff}
+    .hero p{font-size:15px;color:#888899;max-width:420px;line-height:1.6;margin-bottom:28px}
+    .btns{display:flex;gap:10px;flex-wrap:wrap}
+    .btn-p{font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;background:#6c63ff;color:#fff;border:none;border-radius:8px;padding:10px 22px;cursor:pointer;text-decoration:none;transition:all .15s}
+    .btn-p:hover{background:#7b74ff;transform:translateY(-1px)}
+    .btn-s{font-family:'DM Sans',sans-serif;font-size:13px;background:transparent;color:#e8e8f0;border:1px solid rgba(255,255,255,0.12);border-radius:8px;padding:10px 22px;cursor:pointer;text-decoration:none;transition:all .15s}
+    .btn-s:hover{border-color:rgba(255,255,255,0.22);background:rgba(255,255,255,0.04)}
+    .login-link{font-family:'DM Sans',sans-serif;font-size:13px;background:#6c63ff;color:#fff;border:none;border-radius:8px;padding:10px 22px;cursor:pointer;text-decoration:none}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,0.08);border-top:1px solid rgba(255,255,255,0.08);border-bottom:1px solid rgba(255,255,255,0.08)}
+    .stat{background:#0f0f13;padding:20px 32px}
+    .stat-val{font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:#fff}
+    .stat-val .u{font-size:14px;color:#888899;font-weight:400;margin-left:4px}
+    .stat-label{font-size:12px;color:#888899;margin-top:3px}
+    .section{padding:32px}
+    .section-title{font-family:'Syne',sans-serif;font-size:12px;font-weight:600;color:#555566;text-transform:uppercase;letter-spacing:1.2px;margin-bottom:18px}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+    .card{background:#16161e;border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:20px;transition:border-color .2s}
+    .card:hover{border-color:rgba(255,255,255,0.15)}
+    .card-icon{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;margin-bottom:14px}
+    .ic-g{background:rgba(67,233,123,0.12)}
+    .ic-p{background:rgba(108,99,255,0.15)}
+    .ic-r{background:rgba(255,101,132,0.12)}
+    .card h3{font-size:14px;font-weight:500;color:#fff;margin-bottom:6px}
+    .card p{font-size:12px;color:#888899;line-height:1.5}
+    .badge{display:inline-block;font-size:10px;font-weight:500;margin-top:12px;padding:3px 9px;border-radius:4px}
+    .b-green{background:rgba(67,233,123,0.12);color:#7af5a8}
+    .b-purple{background:rgba(108,99,255,0.15);color:#a09bff}
+    .b-red{background:rgba(255,101,132,0.15);color:#ff9eb5}
+  </style>
+</head>
+<body>
+<nav>
+  <div class="logo">Secure<span>Lab</span></div>
+  <div class="nav-links">
+    <a class="nav-pill active" href="/public">Public</a>
+    <a class="nav-pill" href="/manager" sec:authorize="hasAnyRole('MANAGER','ADMIN')">Manager</a>
+    <a class="nav-pill" href="/admin" sec:authorize="hasRole('ADMIN')">Admin</a>
+  </div>
+  <div class="nav-right">
+    <div sec:authorize="isAuthenticated()">
+      <div class="avatar" sec:authentication="name">U</div>
+    </div>
+    <div sec:authorize="isAuthenticated()">
+      <form th:action="@{/logout}" method="post" style="display:inline">
+        <button class="logout-btn" type="submit">Logout</button>
+      </form>
+    </div>
+    <div sec:authorize="!isAuthenticated()">
+      <a class="login-link" href="/login">Sign in</a>
+    </div>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="tag">Public access · No auth required</div>
+  <h1>Welcome to<br/><em>SecureLab</em> Portal</h1>
+  <p>Role-based access control demo. Explore protected pages based on your assigned role.</p>
+  <div class="btns" sec:authorize="isAuthenticated()">
+    <a class="btn-p" href="/manager" sec:authorize="hasAnyRole('MANAGER','ADMIN')">Manager Panel →</a>
+    <a class="btn-s" href="/admin" sec:authorize="hasRole('ADMIN')">Admin Panel →</a>
+  </div>
+  <div sec:authorize="!isAuthenticated()">
+    <a class="btn-p" href="/login">Sign in to continue →</a>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="stat-val">2<span class="u">roles</span></div><div class="stat-label">ADMIN · MANAGER</div></div>
+  <div class="stat"><div class="stat-val">3<span class="u">pages</span></div><div class="stat-label">Public · Manager · Admin</div></div>
+  <div class="stat"><div class="stat-val">CSRF<span class="u">safe</span></div><div class="stat-label">Thymeleaf tokens</div></div>
+</div>
+
+<div class="section">
+  <div class="section-title">Access levels</div>
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon ic-g">🌐</div>
+      <h3>Public Page</h3>
+      <p>Visible to everyone without authentication.</p>
+      <span class="badge b-green">everyone</span>
+    </div>
+    <div class="card">
+      <div class="card-icon ic-p">📊</div>
+      <h3>Manager Panel</h3>
+      <p>Requires MANAGER or ADMIN role to access.</p>
+      <span class="badge b-purple">ROLE_MANAGER</span>
+    </div>
+    <div class="card">
+      <div class="card-icon ic-r">🔐</div>
+      <h3>Admin Panel</h3>
+      <p>Exclusive to users with the ADMIN role only.</p>
+      <span class="badge b-red">ROLE_ADMIN</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>
